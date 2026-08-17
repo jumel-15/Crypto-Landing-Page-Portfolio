@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   Nexus Design System — Tailwind v4 (CSS-first config)
+   Theme tokens defined here become utilities automatically
+   (bg-background, text-muted, shadow-glow-blue, animate-marquee, …).
+--------------------------------------------------------------------------- */
+@theme {
+  /* Typography */
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* Palette — deep charcoal with neon blue / violet / cyan accents */
+  --color-background: #05060b;
+  --color-surface: #0b0e16;
+  --color-surface-2: #141827;
+  --color-ink: #edf0f7;
+  --color-muted: #98a1b6;
+  --color-primary: #5b7cfa;
+  --color-primary-soft: #8aa6ff;
+  --color-violet: #8b5cf6;
+  --color-cyan: #22d3ee;
+  --color-success: #34d399;
+  --color-danger: #fb7185;
+
+  /* Shadows */
+  --shadow-card: 0 24px 60px -20px rgba(0, 0, 0, 0.7);
+  --shadow-glow-blue: 0 10px 40px -8px rgba(91, 124, 250, 0.5);
+  --shadow-glow-violet: 0 10px 40px -8px rgba(139, 92, 246, 0.5);
+  --shadow-glow-cyan: 0 10px 40px -8px rgba(34, 211, 238, 0.4);
+
+  /* Animations */
+  --animate-marquee: marquee 44s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-float-slow: float 8s ease-in-out 1.5s infinite;
+  --animate-pulse-soft: pulse-soft 4s ease-in-out infinite;
+  --animate-spin-slow: spin-slow 18s linear infinite;
+
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+  }
+  @keyframes pulse-soft {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+  @keyframes spin-slow {
+    to { transform: rotate(360deg); }
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Base
+--------------------------------------------------------------------------- */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem; /* offset for the sticky navbar */
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: rgba(91, 124, 250, 0.4);
+  }
+
+  /* Slim, theme-consistent scrollbar */
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: #07080e; }
+  ::-webkit-scrollbar-thumb {
+    background: #232a3b;
+    border-radius: 999px;
+    border: 2px solid #07080e;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: #2e3750; }
+}
+
+/* ---------------------------------------------------------------------------
+   Reusable components / utility patterns
+--------------------------------------------------------------------------- */
+@layer components {
+  /* Centered page container */
+  .container-page {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 80rem;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 640px) {
+    .container-page { padding-inline: 2rem; }
+  }
+
+  /* Glassmorphism surfaces */
+  .glass {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.015));
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+  .glass-strong {
+    background: linear-gradient(180deg, rgba(18, 22, 34, 0.92), rgba(8, 10, 17, 0.94));
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+  }
+
+  /* Gradient headline text */
+  .text-gradient {
+    background-image: linear-gradient(100deg, var(--color-primary-soft) 0%, var(--color-violet) 48%, var(--color-cyan) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Subtle blueprint grid */
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 54px 54px;
+  }
+  .grid-fade {
+    -webkit-mask-image: radial-gradient(ellipse 62% 55% at 50% 32%, #000 30%, transparent 78%);
+    mask-image: radial-gradient(ellipse 62% 55% at 50% 32%, #000 30%, transparent 78%);
+  }
+  .ticker-mask {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  }
+
+  /* Section eyebrow label */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-primary-soft);
+  }
+
+  /* Buttons */
+  .btn-primary {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    color: #fff;
+    font-weight: 600;
+    background: linear-gradient(135deg, #5b7cfa 0%, #7c5bff 100%);
+    box-shadow: 0 10px 32px -8px rgba(91, 124, 250, 0.55), 0 4px 16px -6px rgba(139, 92, 246, 0.45);
+    transition: box-shadow 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
+  }
+  .btn-primary:hover {
+    box-shadow: 0 14px 44px -8px rgba(91, 124, 250, 0.75), 0 6px 22px -6px rgba(139, 92, 246, 0.6);
+    filter: brightness(1.06);
+  }
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    color: var(--color-ink);
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Spacing helpers
+--------------------------------------------------------------------------- */
+@layer utilities {
+  .section-pad { padding-block: 6rem; }
+  @media (min-width: 64rem) {
+    .section-pad { padding-block: 8rem; }
+  }
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
